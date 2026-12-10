@@ -1,0 +1,45 @@
+#elitePlots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0 12px}
+#elitePlots button{min-height:35px;font:600 15px/1.2 Heebo,sans-serif;padding:7px 4px}
+#elitePlots button[aria-pressed=true],#eliteSheets,.elite-view{color:white;background:#254754;border-color:#254754}
+.elite-intro p,.elite-note{font-size:12px;line-height:1.55;margin:7px 0;color:#425966}
+.elite-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.elite-actions button,.elite-view{min-height:35px}
+.elite-more{border-top:1px solid #cdd9e1;margin:13px 0 0;padding:9px 0 0}
+.elite-more summary{cursor:pointer;font-size:12px;color:#3e5663;min-height:28px}
+.elite-scope{display:block;font-size:11px;font-weight:600;margin-top:6px}
+#tools #plotLabel{display:none!important}
+#tools #levelLabel{margin:5px 0}
+.elite-levelbar{display:none}
+@media(min-width:821px){
+ #tools:has(.elite-levelbar:not([hidden])) #levelLabel{display:none}
+ .elite-levelbar:not([hidden]){display:block;margin:8px 0}
+ .elite-levelbar>strong{font-size:12px}
+ .elite-level-list{max-height:clamp(100px,25dvh,260px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;border-block:1px solid #dce4e8;margin-top:4px}
+ .elite-level-list button{display:block;width:100%;padding:5px 10px;text-align:start;background:transparent;border:0;border-radius:0;font-size:12px;line-height:1.4}
+ .elite-level-list button[aria-pressed=true]{color:#1b3c49;background:#e3edef;border-inline-start:3px solid #315562;font-weight:700}
+}
+#eliteActive{position:absolute;z-index:2;top:102px;right:24px;max-width:calc(100% - 60px);padding:5px 10px;border-radius:6px;background:#f7fbfbe8;color:#284b59;font-size:12px;pointer-events:none}
+body:has(#eliteActive:not([hidden])) .mast{display:none}
+#tools,#plan{overscroll-behavior:contain;scrollbar-width:thin}
+#plan select{max-width:100%}
+.elite-dialog{width:min(850px,calc(100vw - 24px))}.elite-dialog video{display:block;width:100%;max-height:62dvh;aspect-ratio:16/9;background:#142b38;object-fit:contain;border-radius:9px}.elite-dialog>p,.elite-dialog>ul{line-height:1.7}.elite-dialog .elite-download{display:inline-block;margin-block:5px 10px}
+#stage,#canvas,#canvas canvas{height:100%;width:100%}
+body[data-panel=open] #stage{width:calc(100% - min(338px,34vw));right:auto;left:0}
+body:has(#plan:not([hidden])) #stage{width:calc(100% - min(458px,41vw));left:auto;right:0}
+#tools{width:min(314px,32vw)}#plan{width:min(432px,39vw)}
+#eliteActive:not([hidden])~#status:empty{display:none}
+@media(max-width:820px){
+ #tools,#plan{top:auto;right:8px;left:8px;bottom:max(6px,env(safe-area-inset-bottom));width:auto;max-height:43dvh;padding:10px 12px;border-radius:12px}
+ #tools h2,#plan h2{font-size:18px;line-height:1.25;margin:0}#tools>small{display:none}
+ #tools .elite-intro p{font-size:11px;margin:3px 0}#elitePlots{margin:6px 0;gap:4px}#elitePlots button{min-height:32px;padding:4px}
+ #stage .mast{top:102px}#eliteActive{top:105px;right:12px;max-width:calc(100% - 24px);font-size:11px}
+ body[data-panel=open] #stage,body:has(#plan:not([hidden])) #stage{top:90px;bottom:calc(43dvh + 9px);height:auto;width:100%;left:0;right:0}
+ body[data-panel=open] #eliteActive,body:has(#plan:not([hidden])) #eliteActive{top:5px}
+ body[data-panel=open] .camera-tools,body:has(#plan:not([hidden])) .camera-tools,body[data-panel=open] #compass,body:has(#plan:not([hidden])) #compass{display:none}
+ #planImg{max-height:26dvh}#planImgLink{margin-top:5px}
+}
+@media(max-height:530px) and (min-aspect-ratio:1/1){
+ #tools,#plan{top:58px;bottom:7px;right:8px;left:auto;width:min(360px,42vw);max-height:none}
+ body[data-panel=open] #stage,body:has(#plan:not([hidden])) #stage{top:52px;bottom:0;left:0;right:auto;width:calc(100% - min(370px,44vw));height:auto}
+ #eliteActive{top:8px;right:8px}
+}

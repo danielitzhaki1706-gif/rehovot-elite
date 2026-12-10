@@ -1,3 +1,5 @@
+import {mountEliteNavigation} from './elite-navigation.js';
+let elite=null;
 import * as THREE from 'three';
 import {walking} from './walk-controls.js';
 import {makePlanInk} from './plan-ink.js';
@@ -23,6 +25,7 @@ function applyFrame(centre,direction,radius){
 }
 function initialFrame(top=false){
   const a=state.asset,c=state.camera;
+  if(a?.id==='district'&&elite?.frameDistrict(top))return;
   const portraitPose=!top&&c.aspect<.8&&a.id==='district'&&state.config.id==='1985';
   const target=new THREE.Vector3(...(portraitPose?[-36,42,-113]:a.target));
   const direction=new THREE.Vector3(...(portraitPose?[62,56,-317]:a.eye)).sub(target);
@@ -160,7 +163,7 @@ async function switchAsset(id){
   ink?.clear();el('ink').hidden=true;walk?.stop();el('walk').hidden=!['district','phase-context'].includes(a.id);state.asset=a;el('assets').value=id;el('source').textContent=a.source;
   el('plotLabel').hidden=true;el('levelLabel').hidden=true;el('inside').hidden=true;
   el('clipHeight').min=a.minHeight??0;el('clipHeight').max=a.maxHeight;el('clipHeight').value=a.maxHeight*.55;toggleCut(false);
-  clearOutlines();message('טוען '+a.label+'…');release(state.root);state.root=null;
+  clearOutlines();delete document.body.dataset.ready;message('טוען '+a.label+'…');release(state.root);state.root=null;
   initialFrame();const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   try{
     const g=await loader.loadAsync(a.url,e=>{if(version===state.version&&e.total)message('טוען '+Math.round(e.loaded/e.total*100)+'%');});
@@ -175,8 +178,8 @@ async function switchAsset(id){
       const colors={Slab:0xb7c3bd,Walls:0xdfd8c5,Columns:0xab927a,DoorFrames:0x516865};
       g.scene.traverse(o=>{if(!o.isMesh)return;const role=Object.keys(colors).find(k=>o.name.toLowerCase().includes(k.toLowerCase())||String(o.userData.role||'').toLowerCase().includes(k.toLowerCase()));if(role){const ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms)m.color?.setHex(colors[role]);}});
     }
-    prepareFloors();message('');state.dirty=true;document.body.dataset.ready=id;
-    if(query.get('item')){pickSheet(query.get('item'));selectPlan(true);}
+    prepareFloors();elite?.assetChanged();message('');state.dirty=true;document.body.dataset.ready=id;
+    if(query.get('item')){elite?.followInitialSheet(query.get('item'));}
   }catch(error){if(version===state.version)message('טעינת המודל נכשלה. '+error.message);}
 }
 function resize(){const div=el('canvas');if(!state.renderer||!div.clientWidth||!div.clientHeight)return;state.renderer.setSize(div.clientWidth,div.clientHeight,false);state.camera.aspect=div.clientWidth/div.clientHeight;state.camera.updateProjectionMatrix();state.dirty=true;}
@@ -221,6 +224,7 @@ async function init(){
   el('help').onclick=()=>{el('guide').hidden=!el('guide').hidden;el('help').setAttribute('aria-expanded',String(!el('guide').hidden));};
   el('reset').onclick=()=>{walk.stop();el('plot').selectedIndex=0;levels();applyFloor(false);toggleCut(false);initialFrame();};
   el('top').onclick=()=>{walk.stop();if(el('level').value||el('plot').value){const direction=state.camera.position.distanceTo(controls.target);camera.position.copy(controls.target).add(new THREE.Vector3(0,direction,.001));controls.update();}else initialFrame(true);};
+  elite=mountEliteNavigation({THREE,state,walk,el,levels,applyFloor,pickSheet,showSheet,selectPlan,initialFrame,switchAsset,toggleCut,resize,allSheets,query});
   const requested=query.get('asset'),defaultId=query.get('building')==='rail-a'&&cfg.models.some(x=>x.id==='phase-a')?'phase-a':cfg.id==='1985'&&['arch-0037','arch-0038','arch-0039'].includes(query.get('item'))?'basement-sheets':cfg.models[0].id;
   await switchAsset(cfg.models.some(a=>a.id===requested)?requested:defaultId);
 }

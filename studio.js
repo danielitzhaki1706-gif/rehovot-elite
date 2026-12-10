@@ -10,7 +10,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('galleryDialog')
 // Honor links saved before the model became the homepage.
 const oldAnchor=location.hash.slice(1);
 if(oldAnchor==='gallery'){if(!$('galleryDialog').open)$('galleryDialog').showModal()}
-else if(['film','drawings','environment','cover'].includes(oldAnchor)||/^ziv-[a-z-]+$/.test(oldAnchor)||/^building=/.test(oldAnchor)){
+else if(['cover'].includes(oldAnchor)||(/^ziv-[a-z-]+$/.test(oldAnchor)&&!['ziv-videos-section','ziv-drawing-workspace','ziv-catalog-section'].includes(oldAnchor))||/^building=/.test(oldAnchor)){
  location.replace('./dossier.html'+location.search+location.hash);
 }
 if($('phaseSwitch')){
