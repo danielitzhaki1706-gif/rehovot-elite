@@ -13,3 +13,9 @@ if(oldAnchor==='gallery'){if(!$('galleryDialog').open)$('galleryDialog').showMod
 else if(['film','drawings','environment','cover'].includes(oldAnchor)||/^ziv-[a-z-]+$/.test(oldAnchor)||/^building=/.test(oldAnchor)){
  location.replace('./dossier.html'+location.search+location.hash);
 }
+if($('phaseSwitch')){
+ const phaseButtons=[...$('phaseSwitch').querySelectorAll('button')];
+ const phaseState=()=>{for(const b of phaseButtons){b.disabled=!$('assets').options.length;b.setAttribute('aria-pressed',String($('assets').value===b.dataset.phase))}};
+ for(const b of phaseButtons)b.onclick=()=>{if(!$('assets').options.length)return;const to=b.dataset.phase;if($('assets').value!==to){$('assets').value=to;$('assets').dispatchEvent(new Event('change'))}phaseState()};
+ $('assets').addEventListener('change',phaseState);new MutationObserver(phaseState).observe(document.body,{attributes:true,attributeFilter:['data-ready']});new MutationObserver(phaseState).observe($('assets'),{childList:true});phaseState();
+}
