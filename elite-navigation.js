@@ -56,7 +56,7 @@ export function mountEliteNavigation({THREE,state,walk,el,levels,applyFloor,pick
  function openPlans(){
   panel(false);refreshSource();selectPlan(true);sheetNote();
  }
- function changed(){query.delete('building');query.delete('item');query.delete('asset');}
+ function changed(){query.delete('floor');query.delete('building');query.delete('item');query.delete('asset');}
  async function choose(b,id='',asset='district'){
   const token=++revision;changed();closeWalk();
   if(state.asset?.id!==asset||!state.root){await switchAsset(asset);if(token!==revision||!state.root)return;}
@@ -81,6 +81,13 @@ export function mountEliteNavigation({THREE,state,walk,el,levels,applyFloor,pick
    }
    if(!lot.value)initialFrame();
   }else floorBoxes=[];
+  // One source drawing can represent many storeys. A floor URL selects the exact
+  // GLB level inside its own parcel, independent of the source sheet number.
+  const deepPlot=query.get('building'),deepFloor=query.get('floor');
+  if(lastQuery===null&&!query.has('item')&&deepPlot&&deepFloor!==null){
+   const pair=state.floors.find(f=>f.plot===deepPlot&&f.id===deepFloor);
+   if(pair){lastQuery='floor/'+deepPlot+'/'+deepFloor;lot.value=deepPlot;levels(deepFloor);applyFloor();selectPlan(false);panel(true);}
+  }
   refreshSource();
   const anchor=location.hash.slice(1);
   if(lastQuery===null&&anchor){
