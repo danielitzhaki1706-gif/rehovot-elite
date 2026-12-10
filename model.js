@@ -182,7 +182,7 @@ function resize(){const div=el('canvas');if(!state.renderer||!div.clientWidth||!
 async function init(){
   const fetchJSON=async url=>{const r=await fetch(url);if(!r.ok)throw Error(url+' '+r.status);return r.json();};
   [state.config,state.atlas,state.interiors]=await Promise.all([fetchJSON('models.json'),fetchJSON('atlas-data.json'),fetchJSON('interiors.json')]);
-  const cfg=state.config;if(query.has('building'))el('back').href='./index.html?building='+encodeURIComponent(query.get('building'))+'&item='+encodeURIComponent(query.get('item')||'');el('name').textContent=cfg.title;document.title=cfg.title+' · מודל אדריכלי';
+  const cfg=state.config;if(query.has('building'))el('back').href='./dossier.html?building='+encodeURIComponent(query.get('building'))+'&item='+encodeURIComponent(query.get('item')||'');el('name').textContent=cfg.title;document.title=cfg.title+' · מודל אדריכלי';
   options(el('assets'),cfg.models.map(m=>[m.id,m.label]));
   const all=allSheets();options(el('sheets'),all.map(s=>[s.item.id,s.building.name+' · '+s.item.name]));
   const scene=state.scene=new THREE.Scene();scene.background=new THREE.Color(0xdde7ea);
